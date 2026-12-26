@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   description:
     "INTROYAL Private Limited is a global trade technology company from Kerala, India, building AI-powered trade intelligence, Trade Passport™ readiness, and trusted B2B connections across India, GCC, and global markets.",
 };
-
+//
 export default function RootLayout({
   children,
 }: Readonly<{
