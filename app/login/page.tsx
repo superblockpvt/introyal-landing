@@ -5,12 +5,14 @@ import Link from "next/link";
 import { ArrowRight, Info, ShieldCheck } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { ReadinessInquiryModal } from "@/components/readiness-inquiry-modal";
 import { INTROYAL_CONTACT } from "@/lib/introyal-data";
 
 export default function LoginPage() {
   const [identifier, setIdentifier] = useState("");
   const [businessRole, setBusinessRole] = useState("Manufacturer / Supplier");
   const [submitted, setSubmitted] = useState(false);
+  const [registerOpen, setRegisterOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,7 +22,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F3E9] text-[#0B1F3A]">
-      <SiteHeader />
+      <SiteHeader onOpenInquiry={() => setRegisterOpen(true)} />
 
       <main className="flex-1 py-14 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -51,29 +53,31 @@ export default function LoginPage() {
                       Portal Authentication Pending Backend Integration
                     </p>
                     <p className="text-xs text-[#0B1F3A]/80 leading-relaxed">
-                      Self-service sign-in for <strong>{identifier}</strong> ({businessRole}) is currently in development as part of our Trade Passport™ rollout.
+                      Self-service OTP/portal sign-in for <strong>{identifier}</strong> ({businessRole}) is currently in development as part of our Trade Passport™ rollout.
                     </p>
                   </div>
                 </div>
 
                 <div className="rounded-xl border border-[#0B1F3A]/15 bg-[#FFFFFF] p-4 text-xs text-[#0B1F3A]/80 space-y-2">
                   <p className="font-semibold text-[#0B1F3A]">
-                    Need immediate B2B onboarding or early access?
+                    Want to start onboarding now?
                   </p>
                   <p>
-                    Contact our team directly at <strong>{INTROYAL_CONTACT.email}</strong> or{" "}
+                    Use our 3-step Business Registration preview or contact{" "}
+                    <strong>{INTROYAL_CONTACT.email}</strong> /{" "}
                     <strong>{INTROYAL_CONTACT.phone}</strong>.
                   </p>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3">
-                  <Link
-                    href="/#get-ready"
-                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-5 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => setRegisterOpen(true)}
+                    className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-5 py-3 text-sm font-semibold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer"
                   >
-                    Submit Business Enquiry
+                    Start 3-Step Registration
                     <ArrowRight className="h-4 w-4 text-[#C9A227]" />
-                  </Link>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
@@ -105,7 +109,7 @@ export default function LoginPage() {
 
                 <div className="space-y-1.5">
                   <label htmlFor="login-identifier" className="text-xs font-semibold text-[#0B1F3A]">
-                    Registered Business Email or Mobile Number *
+                    Registered Mobile Number or Business Email *
                   </label>
                   <input
                     id="login-identifier"
@@ -114,7 +118,7 @@ export default function LoginPage() {
                     required
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
-                    placeholder="name@company.com or +91 ..."
+                    placeholder="+91 ... or name@company.com"
                     className="w-full rounded-lg border border-[#0B1F3A]/20 bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#0B1F3A] placeholder:text-[#0B1F3A]/45 focus:border-[#0B1F3A] focus:outline-none"
                   />
                 </div>
@@ -127,19 +131,25 @@ export default function LoginPage() {
                   <ArrowRight className="h-4 w-4 text-[#C9A227]" />
                 </button>
 
-                <div className="pt-3 border-t border-[#0B1F3A]/10 flex items-start gap-2.5 text-xs text-[#0B1F3A]/70">
-                  <ShieldCheck className="h-4 w-4 text-[#C9A227] shrink-0 mt-0.5" />
-                  <p>
-                    New to INTROYAL?{" "}
-                    <Link href="/#get-ready" className="font-semibold text-[#0B1F3A] underline">
-                      Request Trade Readiness Onboarding
-                    </Link>{" "}
-                    or review our{" "}
-                    <Link href="/terms" className="font-semibold text-[#0B1F3A] underline">
-                      Terms &amp; Conditions
-                    </Link>
-                    .
-                  </p>
+                <div className="pt-3 border-t border-[#0B1F3A]/10 space-y-2">
+                  <div className="flex items-start gap-2.5 text-xs text-[#0B1F3A]/75">
+                    <ShieldCheck className="h-4 w-4 text-[#C9A227] shrink-0 mt-0.5" />
+                    <p>
+                      New to INTROYAL?{" "}
+                      <button
+                        type="button"
+                        onClick={() => setRegisterOpen(true)}
+                        className="font-semibold text-[#0B1F3A] underline cursor-pointer"
+                      >
+                        Start 3-Step Business Registration
+                      </button>{" "}
+                      or read our{" "}
+                      <Link href="/terms" className="font-semibold text-[#0B1F3A] underline">
+                        Terms &amp; Conditions
+                      </Link>
+                      .
+                    </p>
+                  </div>
                 </div>
               </form>
             )}
@@ -148,7 +158,12 @@ export default function LoginPage() {
       </main>
 
       <SiteFooter />
+
+      <ReadinessInquiryModal
+        open={registerOpen}
+        initialTopic="3-Step Business Registration"
+        onClose={() => setRegisterOpen(false)}
+      />
     </div>
   );
 }
-

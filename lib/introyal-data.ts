@@ -323,7 +323,7 @@ export const TRADE_JOURNEYS: TradeJourney[] = [
     steps: [
       "Specify priority categories across food, spices, agro, wellness, textiles, or private label.",
       "Review structured supplier readiness profiles designed to reduce counterparty uncertainty.",
-      "Request GCC Buyer early access for tailored corridor introductions.",
+      "Request GCC Buyer early access for relevant corridor introductions.",
     ],
     ctaLabel: "Request GCC Early Access",
     statusNote: "Priority Kerala → GCC trade corridor",

@@ -449,7 +449,7 @@ export default function HomePage() {
                   Buyer &amp; Seller Journeys
                 </p>
                 <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A] mt-2">
-                  Tailored Entry Points for Every Trade Role
+                  Clear Entry Points for Every Trade Role
                 </h2>
               </div>
 
