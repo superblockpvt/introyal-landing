@@ -193,7 +193,7 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            2. BUSINESS CATEGORY DISCOVERY (WHO WE SERVE + DEMO VERTICALS)
+            2. BUSINESS CATEGORY DISCOVERY
            ============================================================ */}
         <section id="business-categories" className="bg-[#FFFFFF] py-18 sm:py-22 scroll-mt-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-16">
@@ -244,7 +244,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Industry & Corridor Explorer (Explicitly labeled Demonstration Content) */}
+            {/* Industry & Corridor Explorer (Illustrative Preview) */}
             <div id="trade-categories" className="pt-14 border-t border-[#0B1F3A]/10 scroll-mt-24">
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
                 <div>
@@ -253,7 +253,7 @@ export default function HomePage() {
                       Illustrative Industry Verticals
                     </p>
                     <span className="rounded-md border border-[#0B1F3A]/15 bg-[#F7F3E9] px-2.5 py-0.5 text-[11px] font-semibold text-[#0B1F3A]">
-                      Demonstration Content · Not Live Listings
+                      Illustrative Preview · Not Live Listings
                     </span>
                   </div>
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-[#0B1F3A] mt-2">
@@ -269,7 +269,7 @@ export default function HomePage() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Filter demo verticals or scope..."
+                    placeholder="Filter industry verticals..."
                     className="w-full bg-transparent text-sm text-[#0B1F3A] placeholder:text-[#0B1F3A]/55 focus:outline-none"
                   />
                 </div>
@@ -278,7 +278,7 @@ export default function HomePage() {
               {filteredCategories.length === 0 ? (
                 <div className="rounded-xl border border-[#0B1F3A]/15 bg-[#F7F3E9] p-8 text-center space-y-2">
                   <p className="font-heading text-base font-bold text-[#0B1F3A]">
-                    No demonstration verticals matched &ldquo;{searchQuery}&rdquo;
+                    No verticals matched &ldquo;{searchQuery}&rdquo;
                   </p>
                   <button
                     type="button"
@@ -290,18 +290,24 @@ export default function HomePage() {
                 </div>
               ) : (
                 <>
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div
+                    role="tablist"
+                    aria-label="Illustrative trade readiness verticals"
+                    className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-6"
+                  >
                     {filteredCategories.map((cat) => {
                       const isSelected = activeCategory.id === cat.id;
                       return (
                         <button
                           key={cat.id}
                           type="button"
+                          role="tab"
+                          aria-selected={isSelected}
                           onClick={() => setSelectedCategoryId(cat.id)}
-                          className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+                          className={`flex items-center justify-center min-h-[42px] rounded-lg border px-3 py-2 text-xs sm:text-[13px] font-medium text-center leading-snug transition-colors cursor-pointer ${
                             isSelected
-                              ? "bg-[#0B1F3A] text-[#FFFFFF]"
-                              : "bg-[#F7F3E9] text-[#0B1F3A] border border-[#0B1F3A]/15 hover:border-[#0B1F3A]"
+                              ? "border-[#0B1F3A] bg-[#0B1F3A] text-[#FFFFFF]"
+                              : "border-[#0B1F3A]/15 bg-[#F7F3E9] text-[#0B1F3A] hover:border-[#0B1F3A]"
                           }`}
                         >
                           {cat.shortName}
@@ -379,7 +385,7 @@ export default function HomePage() {
                           </div>
                         </div>
                         <p className="text-[11px] text-[#0B1F3A]/65 mt-4 pt-3 border-t border-[#0B1F3A]/10">
-                          Demo overview only — not active supplier inventory, pricing, or live listings.
+                          Illustrative preview only — not active supplier inventory, pricing, or live listings.
                         </p>
                       </div>
                     </div>
@@ -391,7 +397,7 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            3. HOW INTROYAL WORKS (UDAAN 3-STEP ONBOARDING PATTERN)
+            3. HOW INTROYAL WORKS
            ============================================================ */}
         <section className="bg-[#F7F3E9] py-18 sm:py-22 border-y border-[#0B1F3A]/10">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -443,41 +449,39 @@ export default function HomePage() {
            ============================================================ */}
         <section id="trade-journeys" className="bg-[#FFFFFF] py-18 sm:py-22 scroll-mt-20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#0B1F3A]/75">
-                  Buyer &amp; Seller Journeys
-                </p>
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A] mt-2">
-                  Clear Entry Points for Every Trade Role
-                </h2>
-              </div>
+            <div className="max-w-2xl mb-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#0B1F3A]/75">
+                Buyer &amp; Seller Journeys
+              </p>
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A] mt-2">
+                Clear Entry Points for Every Trade Role
+              </h2>
+            </div>
 
-              <div
-                role="tablist"
-                aria-label="Business trade journeys"
-                className="flex flex-wrap gap-2"
-              >
-                {TRADE_JOURNEYS.map((journey) => {
-                  const active = activeJourneyKey === journey.key;
-                  return (
-                    <button
-                      key={journey.key}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => setActiveJourneyKey(journey.key)}
-                      className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
-                        active
-                          ? "bg-[#0B1F3A] text-[#FFFFFF]"
-                          : "bg-[#F7F3E9] text-[#0B1F3A] border border-[#0B1F3A]/15 hover:border-[#0B1F3A]"
-                      }`}
-                    >
-                      {journey.title}
-                    </button>
-                  );
-                })}
-              </div>
+            <div
+              role="tablist"
+              aria-label="Business trade journeys"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 mb-6"
+            >
+              {TRADE_JOURNEYS.map((journey) => {
+                const active = activeJourneyKey === journey.key;
+                return (
+                  <button
+                    key={journey.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveJourneyKey(journey.key)}
+                    className={`flex items-center justify-center min-h-[44px] rounded-lg border px-3.5 py-2.5 text-xs sm:text-sm font-medium leading-snug transition-colors cursor-pointer text-center ${
+                      active
+                        ? "border-[#0B1F3A] bg-[#0B1F3A] text-[#FFFFFF]"
+                        : "border-[#0B1F3A]/15 bg-[#F7F3E9] text-[#0B1F3A] hover:border-[#0B1F3A]"
+                    }`}
+                  >
+                    {journey.title}
+                  </button>
+                );
+              })}
             </div>
 
             <div className="rounded-2xl border border-[#0B1F3A]/15 bg-[#F7F3E9] p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -575,12 +579,10 @@ export default function HomePage() {
                   ))}
                 </ul>
 
-                <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[#0B1F3A]">
+                <div className="rounded-lg bg-[#FFFFFF] border border-[#0B1F3A]/15 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-1 text-[11px] font-semibold text-[#0B1F3A]">
                   {ONBOARDING_STEPS.map((step, index) => (
                     <React.Fragment key={step}>
-                      <span className="rounded-md bg-[#FFFFFF] border border-[#0B1F3A]/15 px-2.5 py-1">
-                        {step}
-                      </span>
+                      <span>{step}</span>
                       {index < ONBOARDING_STEPS.length - 1 && (
                         <span className="text-[#C9A227]" aria-hidden="true">
                           →

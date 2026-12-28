@@ -37,10 +37,10 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Illustrative vertical showcasing Kerala & Indian agricultural staples prepared for GCC and global wholesale compliance.",
     corridorFocus: "Kerala → UAE · Saudi Arabia · Qatar",
     sampleCommodities: [
-      "Black Pepper & Cardamom (Sample Scope)",
-      "Rice & Grain Staples (Sample Scope)",
-      "Coconut & Edible Oils (Sample Scope)",
-      "Turmeric, Ginger & Spice Blends (Sample Scope)",
+      "Black Pepper & Cardamom",
+      "Rice & Grain Staples",
+      "Coconut & Edible Oils",
+      "Turmeric, Ginger & Spice Blends",
     ],
     readinessChecks: [
       "FSSAI & APEDA Registration",
@@ -48,7 +48,7 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "HS Code & GCC Shelf-Life Labelling",
     ],
     buyerRegions: ["UAE", "Saudi Arabia", "Qatar", "Oman"],
-    badge: "Demo Vertical",
+    badge: "Illustrative Vertical",
   },
   {
     id: "fmcg-private-label",
@@ -58,10 +58,10 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Illustrative vertical for contract manufacturing and private label readiness across retail and distribution.",
     corridorFocus: "India → GCC · East Africa · UK",
     sampleCommodities: [
-      "Packaged Food & Beverage Lines (Sample Scope)",
-      "Personal Care & Hygiene Lines (Sample Scope)",
-      "Home Care Concentrates (Sample Scope)",
-      "Private Label Retail Packaging (Sample Scope)",
+      "Packaged Food & Beverage Lines",
+      "Personal Care & Hygiene Lines",
+      "Home Care Concentrates",
+      "Private Label Retail Packaging",
     ],
     readinessChecks: [
       "Arabic/English Bilingual Nutrition Labels",
@@ -69,7 +69,7 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "MOQ, Lead-Time & Margin Documentation",
     ],
     buyerRegions: ["UAE", "Saudi Arabia", "Kuwait", "Global"],
-    badge: "Demo Vertical",
+    badge: "Illustrative Vertical",
   },
   {
     id: "agro-fresh",
@@ -79,10 +79,10 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Illustrative vertical for farmers, FPOs, and aggregators preparing cold-chain and origin documentation.",
     corridorFocus: "Kerala & India → GCC",
     sampleCommodities: [
-      "Fresh Tropical Produce (Sample Scope)",
-      "Cashews & Processed Kernels (Sample Scope)",
-      "Coconut Derivatives (Sample Scope)",
-      "Dehydrated Agro Products (Sample Scope)",
+      "Fresh Tropical Produce",
+      "Cashews & Processed Kernels",
+      "Coconut Derivatives",
+      "Dehydrated Agro Products",
     ],
     readinessChecks: [
       "MRL & Residue Compliance",
@@ -90,7 +90,7 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Origin & Phytosanitary Certificates",
     ],
     buyerRegions: ["UAE", "Saudi Arabia", "Bahrain", "Qatar"],
-    badge: "Demo Vertical",
+    badge: "Illustrative Vertical",
   },
   {
     id: "ayurveda-wellness",
@@ -100,10 +100,10 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Illustrative vertical for standardized wellness, herbal extracts, and healthcare compliance readiness.",
     corridorFocus: "Kerala → GCC · Europe · APAC",
     sampleCommodities: [
-      "AYUSH & Herbal Formulations (Sample Scope)",
-      "Essential Oils & Botanical Extracts (Sample Scope)",
-      "Nutraceutical Supplements (Sample Scope)",
-      "Healthcare Consumables (Sample Scope)",
+      "AYUSH & Herbal Formulations",
+      "Essential Oils & Botanical Extracts",
+      "Nutraceutical Supplements",
+      "Healthcare Consumables",
     ],
     readinessChecks: [
       "WHO-GMP / ISO 22000 Verification",
@@ -111,7 +111,7 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Destination Ministry Registration",
     ],
     buyerRegions: ["UAE", "Oman", "Singapore", "Europe"],
-    badge: "Demo Vertical",
+    badge: "Illustrative Vertical",
   },
   {
     id: "textiles-packaging",
@@ -121,10 +121,10 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Illustrative vertical for sustainable Kerala coir, industrial packaging, and B2B textile procurement.",
     corridorFocus: "India → GCC & Global Markets",
     sampleCommodities: [
-      "Coir Mats, Geotextiles & Pith (Sample Scope)",
-      "Hospitality Linen & Uniforms (Sample Scope)",
-      "Corrugated & Eco-Packaging (Sample Scope)",
-      "Woven & Knitted Apparel Lots (Sample Scope)",
+      "Coir Mats, Geotextiles & Pith",
+      "Hospitality Linen & Uniforms",
+      "Corrugated & Eco-Packaging",
+      "Woven & Knitted Apparel Lots",
     ],
     readinessChecks: [
       "Coir Board / AEPC Credentials",
@@ -132,7 +132,7 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "FOB / CIF Container Planning",
     ],
     buyerRegions: ["UAE", "Saudi Arabia", "Europe", "Global"],
-    badge: "Demo Vertical",
+    badge: "Illustrative Vertical",
   },
   {
     id: "tech-brands",
@@ -142,10 +142,10 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Illustrative vertical for MSMEs and startups structuring export-capable brands and market entry.",
     corridorFocus: "Kerala Startups → GCC & Global",
     sampleCommodities: [
-      "Brand Positioning & Packaging (Sample Scope)",
-      "Market Entry Playbooks (Sample Scope)",
+      "Brand Positioning & Packaging",
+      "Market Entry Playbooks",
       "Trade Passport™ Readiness Profile (In Development)",
-      "Cross-Border B2B Enablement (Sample Scope)",
+      "Cross-Border B2B Enablement",
     ],
     readinessChecks: [
       "Trademark & Brand Registry Readiness",
@@ -153,7 +153,7 @@ export const TRADE_CATEGORIES: TradeCategory[] = [
       "Digital Business Identity Profile",
     ],
     buyerRegions: ["UAE", "Saudi Arabia", "Oman", "Global"],
-    badge: "Demo Vertical",
+    badge: "Illustrative Vertical",
   },
 ];
 
@@ -430,7 +430,7 @@ export const INTROYAL_CONTACT = {
   signature: "Every Opportunity Deserves the Right Connection.™",
   oneLiner: "We help businesses become trade-ready and find the right partners, from Kerala to the world.",
   phone: "+91 99477 00010",
-  email: "info@introyal.com",
+  email: "introyalglobal@gmail.com",
   website: "www.introyal.com",
   handle: "@introyalglobal",
   address: "Malappuram, Kerala 676306, India",

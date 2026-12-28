@@ -19,8 +19,8 @@ const SAMPLE_PROFILES: PassportProfile[] = [
   {
     key: "manufacturer",
     label: "Manufacturer",
-    entityName: "Malabar Spice & Agro Mills",
-    origin: "Malappuram, Kerala",
+    entityName: "Sample Manufacturer · Spices & Agro",
+    origin: "Kerala, India",
     targetCorridor: "Kerala → UAE & Saudi Arabia",
     score: 86,
     sampleStatus: "Sample Status: KYC, IEC & Factory Profile",
@@ -35,8 +35,8 @@ const SAMPLE_PROFILES: PassportProfile[] = [
   {
     key: "msme",
     label: "Private Label",
-    entityName: "Coastal Botanics Private Label",
-    origin: "Kozhikode, Kerala",
+    entityName: "Sample Brand · Private Label FMCG",
+    origin: "Kerala, India",
     targetCorridor: "India → GCC Retail",
     score: 74,
     sampleStatus: "Sample Status: Profile Active · Compliance Review",
@@ -51,7 +51,7 @@ const SAMPLE_PROFILES: PassportProfile[] = [
   {
     key: "importer",
     label: "GCC Buyer",
-    entityName: "Al Noor Gulf Trading LLC",
+    entityName: "Sample Importer · GCC Trade Partner",
     origin: "Dubai, UAE",
     targetCorridor: "GCC ↔ Kerala & India",
     score: 92,
@@ -90,7 +90,7 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
               </span>
             </div>
             <p className="text-xs text-[#0B1F3A]/70 mt-1">
-              Digital Business Readiness Identity (Illustrative Demo)
+              Digital Business Readiness Identity (Illustrative Sample)
             </p>
           </div>
           <span className="text-[11px] font-medium text-[#0B1F3A]/60">
@@ -112,7 +112,7 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedKey(prof.key)}
-                className={`rounded-md px-2 py-2 text-xs font-semibold transition-colors cursor-pointer truncate ${
+                className={`flex items-center justify-center rounded-md px-2 py-2 text-xs font-semibold transition-colors cursor-pointer truncate ${
                   isActive
                     ? "bg-[#0B1F3A] text-[#FFFFFF]"
                     : "text-[#0B1F3A]/75 hover:text-[#0B1F3A]"

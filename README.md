@@ -11,7 +11,7 @@ Official web application for **INTROYAL Private Limited** (Malappuram, Kerala, I
 - **Brand Palette:** Navy (`#0B1F3A`), Gold (`#C9A227`), Cream (`#F7F3E9`), White (`#FFFFFF`)
 
 ## Routes
-- `/` — Main landing page (B2B Infrastructure overview, Who We Serve, Demo Verticals, How INTROYAL Works, Buyer & Seller Journeys, Trade Passport™ preview, Global Journey, Business Enquiry)
+- `/` — Main landing page (B2B Infrastructure overview, Who We Serve, Illustrative Verticals, How INTROYAL Works, Buyer & Seller Journeys, Trade Passport™ preview, Global Journey, Business Enquiry)
 - `/about` — Company profile, Vision, Mission, Philosophy, Brand Family, Operating Principles, Brand Voice
 - `/login` — Trade Passport™ Portal Sign-In preview (in development)
 - `/terms` — B2B Terms & Conditions

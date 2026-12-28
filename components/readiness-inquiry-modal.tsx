@@ -92,7 +92,7 @@ export function ReadinessInquiryModal({
             </button>
           </div>
 
-          {/* 3-Step Indicator (Udaan-style guided progression) */}
+          {/* 3-Step Indicator */}
           <div className="grid grid-cols-3 gap-2 pt-1">
             {[
               { n: 1, label: "1. Business Info" },
@@ -128,7 +128,7 @@ export function ReadinessInquiryModal({
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                placeholder="e.g. Malabar Agro Exports Pvt Ltd"
+                placeholder="e.g. Your Registered Company Name"
                 className="w-full rounded-lg border border-[#0B1F3A]/20 px-3 py-2.5 text-sm text-[#0B1F3A] focus:border-[#0B1F3A] focus:outline-none"
               />
             </div>
