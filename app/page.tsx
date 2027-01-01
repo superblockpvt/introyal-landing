@@ -139,10 +139,22 @@ export default function HomePage() {
   const [carouselPage, setCarouselPage] = useState<0 | 1>(0);
   const [inquiryOpen, setInquiryOpen] = useState<boolean>(false);
   const [inquiryTopic, setInquiryTopic] = useState<string>("Register with INTROYAL");
+  const [heroOffset, setHeroOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
 
   const openInquiry = (topic = "Register with INTROYAL") => {
     setInquiryTopic(topic);
     setInquiryOpen(true);
+  };
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setHeroOffset({ x: nx, y: ny });
+  };
+
+  const resetHeroMouse = () => {
+    setHeroOffset({ x: 0, y: 0 });
   };
 
   const activeSlideCards = PILLAR_SLIDES[carouselPage];
@@ -155,7 +167,11 @@ export default function HomePage() {
         {/* ============================================================
             1. HERO BANNER (Exact Udaan 545px height, 2-line h1, & staggered 9:19 phones)
            ============================================================ */}
-        <section className="relative overflow-hidden bg-[#0B1F3A] text-[#FFFFFF] lg:h-[545px]">
+        <section
+          onMouseMove={handleHeroMouseMove}
+          onMouseLeave={resetHeroMouse}
+          className="relative overflow-hidden bg-[#0B1F3A] text-[#FFFFFF] lg:h-[545px]"
+        >
           <div className="mx-auto h-full max-w-[1040px] px-4 sm:px-6 lg:px-8">
             <div className="grid h-full grid-cols-1 items-center gap-6 lg:grid-cols-12">
               {/* Left Copy + White CTA */}
@@ -180,10 +196,16 @@ export default function HomePage() {
                 </div>
               </div>
 
-              {/* Right Staggered Dual Mobile UI Mockups (exact Udaan lengths & top/bottom crops) */}
+              {/* Right Staggered Dual Mobile UI Mockups (cursor-reactive float + hover lift) */}
               <div className="lg:col-span-6 h-full flex items-end lg:items-start justify-center lg:justify-end gap-6">
                 {/* Left Phone: Tall 205x445 phone starting ~122px down and cropping cleanly at bottom */}
-                <div className="w-[205px] h-[445px] lg:mt-[122px] rounded-[26px] border-[5px] border-[#071426] ring-1 ring-[#FFFFFF]/25 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden shrink-0 flex flex-col">
+                <div
+                  className="self-end lg:self-auto lg:mt-[122px] shrink-0 transition-transform duration-300 ease-out will-change-transform motion-reduce:transform-none"
+                  style={{
+                    transform: `translate3d(${(heroOffset.x * -10).toFixed(1)}px, ${(heroOffset.y * -8).toFixed(1)}px, 0)`,
+                  }}
+                >
+                  <div className="w-[205px] h-[445px] rounded-[26px] border-[5px] border-[#0B1F3A] ring-1 ring-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-3 hover:scale-[1.02] hover:ring-[#C9A227]/70 motion-reduce:transform-none">
                   <div className="bg-[#0B1F3A] px-2.5 pt-3 pb-2 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
@@ -277,10 +299,17 @@ export default function HomePage() {
                       <span className="text-[#C9A227]">Get Ready →</span>
                     </div>
                   </div>
+                  </div>
                 </div>
 
                 {/* Right Phone: Tall 205x445 phone cropped ~40px at top edge, ending ~135px above hero bottom */}
-                <div className="hidden sm:flex w-[205px] h-[445px] lg:-mt-[42px] rounded-[26px] border-[5px] border-[#071426] ring-1 ring-[#FFFFFF]/25 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden shrink-0 flex-col">
+                <div
+                  className="hidden sm:block lg:-mt-[42px] shrink-0 transition-transform duration-300 ease-out will-change-transform motion-reduce:transform-none"
+                  style={{
+                    transform: `translate3d(${(heroOffset.x * 14).toFixed(1)}px, ${(heroOffset.y * 10).toFixed(1)}px, 0)`,
+                  }}
+                >
+                  <div className="flex w-[205px] h-[445px] rounded-[26px] border-[5px] border-[#0B1F3A] ring-1 ring-[#FFFFFF]/30 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden flex-col transition-all duration-300 ease-out hover:translate-y-2 hover:scale-[1.02] hover:ring-[#C9A227]/70 motion-reduce:transform-none">
                   <div className="bg-[#F7F3E9] px-3 pt-10 pb-2.5 border-b border-[#0B1F3A]/10 flex items-center justify-between">
                     <div>
                       <p className="font-heading text-[9.5px] font-bold text-[#0B1F3A]">
@@ -334,6 +363,7 @@ export default function HomePage() {
                     >
                       Start Trade Readiness
                     </button>
+                  </div>
                   </div>
                 </div>
               </div>
