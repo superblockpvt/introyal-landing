@@ -76,22 +76,17 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
   const completedCount = active.readinessChecklist.filter((row) => row.done).length;
 
   return (
-    <div className="rounded-2xl bg-[#FFFFFF] text-[#0B1F3A] border border-[#C9A227]/40 border-t-4 border-t-[#C9A227] shadow-xl p-5 sm:p-7">
+    <div className="rounded-2xl bg-[#FFFFFF] text-[#0B1F3A] border border-[#C9A227]/40 border-t-4 border-t-[#C9A227] shadow-lg p-5 sm:p-6">
       {/* Header & Role Tabs */}
-      <div className="space-y-4 pb-5 border-b border-[#0B1F3A]/10">
+      <div className="space-y-3 pb-4 border-b border-[#0B1F3A]/10">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0B1F3A]">
-                Trade Passport™
-              </p>
-              <span className="rounded-md bg-[#F7F3E9] border border-[#0B1F3A]/15 px-2 py-0.5 text-[11px] font-semibold text-[#0B1F3A]">
-                Sample Preview
-              </span>
-            </div>
-            <p className="text-xs text-[#0B1F3A]/70 mt-1">
-              Digital Business Readiness Identity (Illustrative Sample)
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-heading text-xs font-bold uppercase tracking-[0.16em] text-[#0B1F3A]">
+              Trade Passport™
             </p>
+            <span className="rounded-md bg-[#F7F3E9] border border-[#0B1F3A]/15 px-2 py-0.5 text-[11px] font-semibold text-[#0B1F3A]">
+              Sample Preview
+            </span>
           </div>
           <span className="text-[11px] font-medium text-[#0B1F3A]/60">
             In Development
@@ -112,7 +107,7 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setSelectedKey(prof.key)}
-                className={`flex items-center justify-center rounded-md px-2 py-2 text-xs font-semibold transition-colors cursor-pointer truncate ${
+                className={`flex items-center justify-center rounded-md px-2 py-1.5 text-xs font-semibold transition-colors cursor-pointer truncate ${
                   isActive
                     ? "bg-[#0B1F3A] text-[#FFFFFF]"
                     : "text-[#0B1F3A]/75 hover:text-[#0B1F3A]"
@@ -125,47 +120,38 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
         </div>
       </div>
 
-      {/* Business Identity & Readiness Score Panel */}
-      <div className="mt-5 rounded-xl bg-[#F7F3E9] border border-[#0B1F3A]/10 p-4 sm:p-5 flex flex-col justify-between min-h-[304px] sm:min-h-[276px]">
-        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
-          <div className="min-w-0 space-y-1.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#0B1F3A]/65">
-              Sample {active.label} Profile
-            </p>
-            <h3 className="font-heading text-lg sm:text-xl font-bold text-[#0B1F3A] leading-snug">
+      {/* Compact Business Identity & Readiness Score Panel */}
+      <div className="mt-4 rounded-xl bg-[#F7F3E9] border border-[#0B1F3A]/10 p-4 flex flex-col justify-between min-h-[172px] sm:min-h-[146px]">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 space-y-1">
+            <h3 className="font-heading text-base font-bold text-[#0B1F3A] leading-snug">
               {active.entityName}
             </h3>
-            <p className="flex items-center gap-1.5 text-xs sm:text-sm text-[#0B1F3A]/75">
+            <p className="flex items-center gap-1.5 text-xs text-[#0B1F3A]/75">
               <MapPin className="h-3.5 w-3.5 text-[#0B1F3A]/60 shrink-0" />
               <span>
                 {active.origin} · {active.targetCorridor}
               </span>
             </p>
-            <div className="pt-1">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-[#FFFFFF] border border-[#0B1F3A]/10 px-2.5 py-1 text-xs font-medium text-[#0B1F3A]">
-                <ShieldCheck className="h-3.5 w-3.5 text-[#C9A227] shrink-0" />
-                <span>{active.sampleStatus}</span>
-              </span>
-            </div>
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#0B1F3A]/80 pt-0.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#C9A227] shrink-0" />
+              <span>{active.sampleStatus}</span>
+            </p>
           </div>
 
-          {/* Balanced Readiness Score Card */}
-          <div className="rounded-xl bg-[#FFFFFF] border border-[#0B1F3A]/15 px-4 py-3 flex sm:flex-col items-center sm:items-end justify-between sm:justify-center sm:min-w-[120px] shrink-0">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0B1F3A]/65">
-              Readiness Score
+          <div className="rounded-lg bg-[#FFFFFF] border border-[#0B1F3A]/15 px-3 py-2 text-right shrink-0">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0B1F3A]/65 block">
+              Score
             </span>
-            <div className="flex items-baseline gap-1 sm:mt-0.5">
-              <span className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0B1F3A] tabular-nums leading-none">
-                {active.score}
-              </span>
-              <span className="text-xs font-semibold text-[#0B1F3A]/60">/ 100</span>
-            </div>
+            <span className="font-heading text-2xl font-extrabold text-[#0B1F3A] tabular-nums leading-none">
+              {active.score}
+            </span>
+            <span className="text-[11px] font-semibold text-[#0B1F3A]/60"> /100</span>
           </div>
         </div>
 
-        {/* Readiness Progress Bar */}
-        <div className="mt-4 pt-3.5 border-t border-[#0B1F3A]/10">
-          <div className="flex items-center justify-between text-xs mb-2">
+        <div className="mt-3 pt-2.5 border-t border-[#0B1F3A]/10">
+          <div className="flex items-center justify-between text-[11px] mb-1.5">
             <span className="font-medium text-[#0B1F3A]/75">Readiness Progress</span>
             <span className="font-semibold text-[#0B1F3A] tabular-nums">
               {completedCount} of {active.readinessChecklist.length} checks · {active.score}%
@@ -177,7 +163,7 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label="Sample readiness score"
-            className="h-2 w-full rounded-full bg-[#FFFFFF] border border-[#0B1F3A]/10 overflow-hidden"
+            className="h-1.5 w-full rounded-full bg-[#FFFFFF] border border-[#0B1F3A]/10 overflow-hidden"
           >
             <div
               className="h-full rounded-full bg-[#C9A227] transition-[width] duration-300"
@@ -188,65 +174,49 @@ export function TradePassportWidget({ onOpenInquiry }: TradePassportWidgetProps)
       </div>
 
       {/* Verification Checklist Rows */}
-      <div className="mt-5">
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0B1F3A]/65">
-            Sample Readiness Checklist
-          </span>
-          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0B1F3A]/65">
-            Status
-          </span>
-        </div>
-
-        <ul className="divide-y divide-[#0B1F3A]/10 border-y border-[#0B1F3A]/10">
-          {active.readinessChecklist.map((row, idx) => (
-            <li key={idx} className="flex items-center justify-between gap-3 py-2.5 min-h-[48px]">
-              <div className="flex items-center gap-2.5 min-w-0">
-                {row.done ? (
-                  <CheckCircle2 className="h-4 w-4 text-[#0B1F3A] shrink-0" />
-                ) : (
-                  <Clock className="h-4 w-4 text-[#C9A227] shrink-0" />
-                )}
-                <span
-                  className={`text-xs sm:text-sm leading-snug ${
-                    row.done ? "font-medium text-[#0B1F3A]" : "font-normal text-[#0B1F3A]/75"
-                  }`}
-                >
-                  {row.item}
-                </span>
-              </div>
-
+      <ul className="mt-3.5 divide-y divide-[#0B1F3A]/10 border-y border-[#0B1F3A]/10">
+        {active.readinessChecklist.map((row, idx) => (
+          <li key={idx} className="flex items-center justify-between gap-3 py-2 min-h-[38px]">
+            <div className="flex items-center gap-2 min-w-0">
+              {row.done ? (
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#0B1F3A] shrink-0" />
+              ) : (
+                <Clock className="h-3.5 w-3.5 text-[#C9A227] shrink-0" />
+              )}
               <span
-                className={`rounded-md px-2 py-0.5 text-[11px] shrink-0 ${
-                  row.done
-                    ? "bg-[#F7F3E9] border border-[#C9A227]/60 font-semibold text-[#0B1F3A]"
-                    : "bg-[#FFFFFF] border border-[#0B1F3A]/15 font-medium text-[#0B1F3A]/65"
+                className={`text-xs leading-snug ${
+                  row.done ? "font-medium text-[#0B1F3A]" : "font-normal text-[#0B1F3A]/75"
                 }`}
               >
-                {row.done ? "Complete" : "Pending"}
+                {row.item}
               </span>
-            </li>
-          ))}
-        </ul>
-      </div>
+            </div>
 
-      {/* Gap Guidance */}
-      <div className="mt-4 rounded-lg border-l-2 border-l-[#C9A227] bg-[#F7F3E9] px-3.5 py-2.5 text-xs text-[#0B1F3A]/85 leading-relaxed min-h-[58px] flex items-center">
-        <p>
-          <strong className="font-semibold text-[#0B1F3A]">Next step:</strong> {active.gapGuidance}
-        </p>
-      </div>
+            <span
+              className={`rounded px-2 py-0.5 text-[10px] shrink-0 ${
+                row.done
+                  ? "bg-[#F7F3E9] border border-[#C9A227]/60 font-semibold text-[#0B1F3A]"
+                  : "bg-[#FFFFFF] border border-[#0B1F3A]/15 font-medium text-[#0B1F3A]/65"
+              }`}
+            >
+              {row.done ? "Complete" : "Pending"}
+            </span>
+          </li>
+        ))}
+      </ul>
 
-      {/* Card Footer & CTA */}
-      <div className="mt-5 pt-4 border-t border-[#0B1F3A]/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <p className="text-[11px] text-[#0B1F3A]/65">
-          Sample preview · Does not guarantee orders or business.
+      {/* Gap Guidance + CTA Footer */}
+      <div className="mt-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-[11px] text-[#0B1F3A]/75 leading-relaxed min-h-[32px] flex items-center">
+          <span>
+            <strong className="font-semibold text-[#0B1F3A]">Next:</strong> {active.gapGuidance}
+          </span>
         </p>
         {onOpenInquiry && (
           <button
             type="button"
             onClick={() => onOpenInquiry(`Trade Passport™ Early Access (${active.label})`)}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-[#0B1F3A] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer shrink-0"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[#0B1F3A] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer shrink-0"
           >
             Request Early Access
             <ArrowRight className="h-3.5 w-3.5 text-[#C9A227]" />

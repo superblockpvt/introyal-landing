@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import {
-  ArrowRight,
   Award,
   CheckCircle2,
   ChevronLeft,
@@ -22,7 +21,6 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { TradePassportWidget } from "@/components/trade-passport-widget";
 import { ReadinessInquiryModal } from "@/components/readiness-inquiry-modal";
 import { INTROYAL_CONTACT } from "@/lib/introyal-data";
 
@@ -30,22 +28,19 @@ const PILLAR_SLIDES = [
   [
     {
       title: "Trade Facilitation & Partner Connections",
-      quote: "Connecting verified Kerala & Indian producers with relevant GCC and global buyers.",
-      desc: "Structured B2B matchmaking across Manufacturers, Suppliers, MSMEs, Farmers, Exporters, and Importers.",
+      desc: "Connecting verified Kerala & Indian producers with relevant GCC and global buyers across key B2B corridors.",
       tag: "PILLAR 01 · TRADE",
       icon: Globe2,
     },
     {
       title: "Market, Country & Buyer Intelligence",
-      quote: "Factual product, country, and buyer insights before you commit to a deal.",
-      desc: "Actionable GCC and international market clarity so businesses know demand, pricing, and standards upfront.",
+      desc: "Actionable product, country, and buyer insights so businesses know demand and standards upfront.",
       tag: "PILLAR 02 · INTELLIGENCE",
       icon: Compass,
     },
     {
       title: "AI Technology & Digital Automation",
-      quote: "Modern AI tools and digital infrastructure built for cross-border B2B trade.",
-      desc: "Powering Trade Passport™ (In Development) to make global trade simpler, faster, and more transparent.",
+      desc: "Modern AI tools and Trade Passport™ (In Development) built for simpler, transparent global trade.",
       tag: "PILLAR 03 · TECHNOLOGY",
       icon: Cpu,
     },
@@ -53,22 +48,19 @@ const PILLAR_SLIDES = [
   [
     {
       title: "Market Expansion Projects",
-      quote: "Dedicated expansion mandates from Kerala to India, GCC, and global markets.",
-      desc: "Structured cross-border business development supporting capable producers entering new international corridors.",
+      desc: "Dedicated expansion mandates from Kerala to India, GCC, and global markets for capable producers.",
       tag: "PILLAR 04 · PROJECTS",
       icon: TrendingUp,
     },
     {
       title: "Export Readiness & Compliance Services",
-      quote: "Closing documentation, certification, and packaging gaps before shipment.",
-      desc: "Hands-on preparation across FSSAI, APEDA, IEC, and destination bilingual labelling requirements.",
+      desc: "Closing documentation, certification, and bilingual packaging gaps before cross-border deals.",
       tag: "PILLAR 05 · SERVICES",
       icon: PackageCheck,
     },
     {
       title: "Private Label & Brand Development",
-      quote: "Helping MSMEs and brand owners launch export-ready private-label lines.",
-      desc: "Structured brand positioning, packaging readiness, and Brand Builder Network™ enablement (Planned).",
+      desc: "Helping MSMEs and brand owners structure export-ready private-label product lines.",
       tag: "PILLAR 06 · BRANDS",
       icon: Layers,
     },
@@ -79,17 +71,17 @@ const THREE_STEPS = [
   {
     num: "1",
     title: "Quick Sign-Up",
-    desc: "Register with your mobile number or email, business name, and target corridor",
+    desc: "Sign up with your mobile number, business name and pin code",
   },
   {
     num: "2",
-    title: "Readiness Check",
-    desc: "Review your GST, IEC, certifications, and Trade Passport™ score out of 100",
+    title: "Instant Verification",
+    desc: "Submit GSTIN, IEC or business license for readiness review",
   },
   {
     num: "3",
     title: "Connect & Grow",
-    desc: "Access market intelligence and connect with relevant GCC & global partners",
+    desc: "Access market intelligence, Trade Passport™ insights and relevant partners",
   },
 ];
 
@@ -97,14 +89,14 @@ const GROWTH_CARDS = [
   {
     id: "trade-intelligence",
     title: "Trade & Market Intelligence",
-    desc: "Spices, FMCG, agro, wellness, and textiles prepared for GCC & global wholesale buyers",
+    desc: "Spices, FMCG, agro, wellness & textiles prepared for GCC & global wholesale buyers",
     topic: "Trade & Market Intelligence",
     icon: Globe2,
   },
   {
     id: "trade-passport-brands",
     title: "Trade Passport™ & Private Label",
-    desc: "Digital readiness scoring, export compliance support, and private-label brand development",
+    desc: "Digital readiness scoring, export compliance support & brand development",
     topic: "Trade Passport™ & Private Label",
     icon: ShieldCheck,
   },
@@ -113,32 +105,32 @@ const GROWTH_CARDS = [
 const BENEFITS_GRID = [
   {
     title: "Verified Business Trust",
-    desc: "Trade Passport™ identity profiles built for cross-border counterparty confidence",
+    desc: "Trade Passport™ readiness profiles built for cross-border partner confidence",
     icon: ShieldCheck,
   },
   {
     title: "0–100 Readiness Scoring",
-    desc: "Identify compliance and documentation gaps before entering export negotiations",
+    desc: "Identify compliance and documentation gaps before entering export deals",
     icon: Award,
   },
   {
     title: "Private Label & Brand Support",
-    desc: "Structure export-ready packaging and product lines for GCC and global retail",
+    desc: "Structure dependable packaging and product lines for GCC and global retail",
     icon: PackageCheck,
   },
   {
     title: "GCC & Global Intelligence",
-    desc: "Practical country, product, and buyer insights focused on Kerala to GCC",
+    desc: "Actionable country, product and buyer insights from Kerala to GCC",
     icon: Compass,
   },
   {
     title: "AI & Trade Automation",
-    desc: "Modern digital tools streamlining cross-border business preparation",
+    desc: "Modern digital tools simplifying global trade preparation across corridors",
     icon: Cpu,
   },
   {
     title: "Every B2B Role Supported",
-    desc: "Serving manufacturers, MSMEs, farmers, startups, private labels, exporters & buyers",
+    desc: "Serving manufacturers, MSMEs, farmers, startups, private labels & buyers",
     icon: Users,
   },
 ];
@@ -146,9 +138,9 @@ const BENEFITS_GRID = [
 export default function HomePage() {
   const [carouselPage, setCarouselPage] = useState<0 | 1>(0);
   const [inquiryOpen, setInquiryOpen] = useState<boolean>(false);
-  const [inquiryTopic, setInquiryTopic] = useState<string>("Trade Readiness Registration");
+  const [inquiryTopic, setInquiryTopic] = useState<string>("Register with INTROYAL");
 
-  const openInquiry = (topic = "Trade Readiness Registration") => {
+  const openInquiry = (topic = "Register with INTROYAL") => {
     setInquiryTopic(topic);
     setInquiryOpen(true);
   };
@@ -161,70 +153,68 @@ export default function HomePage() {
 
       <main className="flex-1">
         {/* ============================================================
-            1. HERO BANNER (Udaan Hero Layout in INTROYAL Navy & Gold)
+            1. HERO BANNER (Exact Udaan 545px height, 2-line h1, & staggered 9:19 phones)
            ============================================================ */}
-        <section className="relative overflow-hidden bg-[#0B1F3A] text-[#FFFFFF]">
-          <div className="mx-auto max-w-6xl px-4 pt-14 pb-0 sm:px-6 lg:px-8 lg:pt-16">
-            <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              {/* Left Copy + Primary CTA */}
-              <div className="lg:col-span-6 pb-12 lg:pb-20 space-y-6">
-                <h1 className="font-heading text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-4xl lg:text-[44px] lg:leading-[1.16]">
-                  Global <span className="text-[#C9A227]">Trade</span> Intelligence for
-                  Smarter Business Deals
+        <section className="relative overflow-hidden bg-[#0B1F3A] text-[#FFFFFF] lg:h-[545px]">
+          <div className="mx-auto h-full max-w-[1040px] px-4 sm:px-6 lg:px-8">
+            <div className="grid h-full grid-cols-1 items-center gap-6 lg:grid-cols-12">
+              {/* Left Copy + White CTA */}
+              <div className="lg:col-span-6 pt-12 pb-6 lg:py-0 space-y-5">
+                <h1 className="font-heading text-3xl font-bold tracking-tight text-[#FFFFFF] sm:text-[34px] lg:text-[35px] lg:leading-[1.22]">
+                  Global <span className="text-[#C9A227]">Trade</span> Intelligence
+                  <br className="hidden sm:inline" /> for Smarter Business Deals
                 </h1>
 
-                <p className="text-base sm:text-[17px] leading-relaxed text-[#FFFFFF]/90 max-w-lg">
+                <p className="text-sm sm:text-[15px] leading-relaxed text-[#FFFFFF]/90 max-w-[450px]">
                   {INTROYAL_CONTACT.oneLiner} Build Infrastructure, Not Just a Platform.
                 </p>
 
-                <div className="pt-2">
+                <div className="pt-1">
                   <button
                     type="button"
-                    onClick={() => openInquiry("Trade Readiness Registration")}
-                    className="rounded-lg bg-[#FFFFFF] px-8 py-3.5 text-sm font-bold text-[#0B1F3A] shadow-sm hover:bg-[#F7F3E9] transition-colors cursor-pointer"
+                    onClick={() => openInquiry("Register with INTROYAL")}
+                    className="inline-flex h-[48px] min-w-[146px] items-center justify-center rounded-lg bg-[#FFFFFF] px-6 text-sm font-bold text-[#0B1F3A] shadow-sm hover:bg-[#F7F3E9] transition-colors cursor-pointer"
                   >
                     Register now
                   </button>
                 </div>
               </div>
 
-              {/* Right Staggered Dual Mobile UI Mockups (Udaan-style visual showcase) */}
-              <div className="lg:col-span-6 flex items-end justify-center lg:justify-end gap-4 sm:gap-5 pt-2">
-                {/* Left Phone: INTROYAL Discovery & Verticals Screen */}
-                <div className="w-[225px] sm:w-[245px] rounded-t-[28px] border-x-[6px] border-t-[6px] border-[#0B1F3A] ring-1 ring-[#FFFFFF]/25 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden shrink-0">
-                  {/* Top App Bar */}
-                  <div className="bg-[#0B1F3A] px-3 pt-3 pb-2.5 space-y-2">
+              {/* Right Staggered Dual Mobile UI Mockups (exact Udaan lengths & top/bottom crops) */}
+              <div className="lg:col-span-6 h-full flex items-end lg:items-start justify-center lg:justify-end gap-6">
+                {/* Left Phone: Tall 205x445 phone starting ~122px down and cropping cleanly at bottom */}
+                <div className="w-[205px] h-[445px] lg:mt-[122px] rounded-[26px] border-[5px] border-[#071426] ring-1 ring-[#FFFFFF]/25 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden shrink-0 flex flex-col">
+                  <div className="bg-[#0B1F3A] px-2.5 pt-3 pb-2 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
                         <Image
                           src="/introyal-emblem.png"
                           alt=""
-                          width={18}
-                          height={18}
-                          className="h-4.5 w-4.5 rounded-full object-contain"
+                          width={16}
+                          height={16}
+                          className="h-4 w-4 rounded-full object-contain"
                         />
-                        <span className="font-heading text-[10px] font-bold tracking-wider text-[#FFFFFF]">
+                        <span className="font-heading text-[9px] font-bold tracking-wider text-[#FFFFFF]">
                           INTROYAL
                         </span>
                       </div>
-                      <span className="rounded bg-[#C9A227] px-1.5 py-0.5 text-[8px] font-bold text-[#0B1F3A]">
+                      <span className="rounded bg-[#C9A227] px-1.5 py-0.5 text-[7.5px] font-bold text-[#0B1F3A]">
                         B2B
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 rounded-md bg-[#FFFFFF] px-2 py-1.5 text-[9px] text-[#0B1F3A]/60">
-                      <Search className="h-3 w-3 text-[#0B1F3A]/60 shrink-0" />
-                      <span className="truncate">Search corridors, readiness...</span>
+                    <div className="flex items-center gap-1.5 rounded-md bg-[#FFFFFF] px-2 py-1 text-[8.5px] text-[#0B1F3A]/60">
+                      <Search className="h-2.5 w-2.5 text-[#0B1F3A]/60 shrink-0" />
+                      <span className="truncate">Search spices, FMCG, GCC...</span>
                     </div>
 
-                    <div className="flex items-center gap-1 text-[8px] text-[#C9A227] font-medium">
+                    <div className="flex items-center gap-1 text-[7.5px] text-[#C9A227] font-medium">
                       <MapPin className="h-2.5 w-2.5 shrink-0" />
                       <span className="truncate">Malappuram, Kerala → GCC</span>
                     </div>
                   </div>
 
-                  {/* Mini Category Tiles */}
-                  <div className="p-2.5 space-y-2.5 bg-[#FFFFFF]">
+                  <div className="flex-1 p-2.5 space-y-2 bg-[#FFFFFF]">
                     <div className="grid grid-cols-3 gap-1.5 text-center">
                       {[
                         { label: "Spices", sub: "GCC" },
@@ -235,59 +225,75 @@ export default function HomePage() {
                           key={tile.label}
                           className="rounded-lg bg-[#F7F3E9] border border-[#C9A227]/30 py-2 px-1"
                         >
-                          <p className="font-heading text-[9px] font-bold text-[#0B1F3A]">
+                          <p className="font-heading text-[8.5px] font-bold text-[#0B1F3A]">
                             {tile.label}
                           </p>
-                          <p className="text-[8px] text-[#0B1F3A]/65">{tile.sub}</p>
+                          <p className="text-[7.5px] text-[#0B1F3A]/65">{tile.sub}</p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-1.5 text-center">
+                      {[
+                        { label: "Agro", val: "Ready" },
+                        { label: "Score", val: "0–100" },
+                        { label: "GCC", val: "Direct" },
+                      ].map((m) => (
+                        <div
+                          key={m.label}
+                          className="rounded-md border border-[#0B1F3A]/10 bg-[#F7F3E9]/60 py-1.5 px-1"
+                        >
+                          <p className="text-[7px] text-[#0B1F3A]/60">{m.label}</p>
+                          <p className="font-heading text-[9px] font-bold text-[#0B1F3A]">{m.val}</p>
                         </div>
                       ))}
                     </div>
 
                     <div className="grid grid-cols-2 gap-1.5">
                       <div className="rounded-md border border-[#0B1F3A]/10 bg-[#F7F3E9]/60 p-2">
-                        <p className="text-[8px] font-semibold text-[#0B1F3A]/65">Readiness</p>
-                        <p className="font-heading text-xs font-bold text-[#0B1F3A]">0–100 Score</p>
+                        <p className="text-[7.5px] font-semibold text-[#0B1F3A]/65">Readiness</p>
+                        <p className="font-heading text-[10px] font-bold text-[#0B1F3A]">FSSAI · IEC</p>
                       </div>
                       <div className="rounded-md border border-[#0B1F3A]/10 bg-[#F7F3E9]/60 p-2">
-                        <p className="text-[8px] font-semibold text-[#0B1F3A]/65">Corridor</p>
-                        <p className="font-heading text-xs font-bold text-[#0B1F3A]">India ↔ GCC</p>
+                        <p className="text-[7.5px] font-semibold text-[#0B1F3A]/65">Corridor</p>
+                        <p className="font-heading text-[10px] font-bold text-[#0B1F3A]">India ↔ GCC</p>
                       </div>
                     </div>
 
                     <div className="rounded-lg bg-[#0B1F3A] p-2.5 text-[#FFFFFF]">
-                      <p className="text-[8px] font-semibold uppercase tracking-wider text-[#C9A227]">
+                      <p className="text-[7.5px] font-semibold uppercase tracking-wider text-[#C9A227]">
                         Trade Passport™
                       </p>
                       <p className="font-heading text-[10px] font-bold mt-0.5">
                         Digital Business Identity
                       </p>
-                      <p className="text-[8px] text-[#FFFFFF]/75 mt-0.5">
+                      <p className="text-[7.5px] text-[#FFFFFF]/75 mt-0.5">
                         In Development · Sample Preview
                       </p>
                     </div>
 
-                    <div className="rounded-lg bg-[#0B1F3A] px-2.5 py-2 flex items-center justify-between text-[9px] font-semibold text-[#FFFFFF]">
+                    <div className="rounded-lg bg-[#0B1F3A] px-2.5 py-2 flex items-center justify-between text-[8.5px] font-semibold text-[#FFFFFF]">
                       <span>Kerala → Global</span>
                       <span className="text-[#C9A227]">Get Ready →</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Right Phone: Elevated Trade Passport Checklist Screen (hidden on very small phones to stay neat) */}
-                <div className="hidden sm:block w-[235px] mb-6 rounded-[28px] border-[6px] border-[#0B1F3A] ring-1 ring-[#FFFFFF]/25 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden shrink-0">
-                  <div className="bg-[#F7F3E9] px-3.5 py-3 border-b border-[#0B1F3A]/10 flex items-center justify-between">
+                {/* Right Phone: Tall 205x445 phone cropped ~40px at top edge, ending ~135px above hero bottom */}
+                <div className="hidden sm:flex w-[205px] h-[445px] lg:-mt-[42px] rounded-[26px] border-[5px] border-[#071426] ring-1 ring-[#FFFFFF]/25 bg-[#FFFFFF] text-[#0B1F3A] shadow-2xl overflow-hidden shrink-0 flex-col">
+                  <div className="bg-[#F7F3E9] px-3 pt-10 pb-2.5 border-b border-[#0B1F3A]/10 flex items-center justify-between">
                     <div>
-                      <p className="font-heading text-[10px] font-bold text-[#0B1F3A]">
+                      <p className="font-heading text-[9.5px] font-bold text-[#0B1F3A]">
                         Trade Passport™
                       </p>
-                      <p className="text-[8px] text-[#0B1F3A]/65">Sample Readiness Summary</p>
+                      <p className="text-[7.5px] text-[#0B1F3A]/65">Sample Readiness Summary</p>
                     </div>
-                    <span className="rounded bg-[#0B1F3A] px-1.5 py-0.5 text-[8px] font-bold text-[#C9A227]">
+                    <span className="rounded bg-[#0B1F3A] px-1.5 py-0.5 text-[7.5px] font-bold text-[#C9A227]">
                       92 / 100
                     </span>
                   </div>
 
-                  <div className="p-3 space-y-2.5 bg-[#FFFFFF]">
+                  <div className="flex-1 p-2.5 space-y-2 bg-[#FFFFFF]">
                     {[
                       { name: "IEC & GST Verification", status: "Sample Ready", note: "Identity Profile" },
                       { name: "APEDA / FSSAI Export Docs", status: "Sample Ready", note: "Compliance Check" },
@@ -295,15 +301,15 @@ export default function HomePage() {
                     ].map((row) => (
                       <div
                         key={row.name}
-                        className="rounded-lg border border-[#0B1F3A]/10 p-2.5 space-y-1"
+                        className="rounded-lg border border-[#0B1F3A]/10 p-2 space-y-1"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <p className="font-heading text-[9.5px] font-bold text-[#0B1F3A] leading-tight">
+                          <p className="font-heading text-[9px] font-bold text-[#0B1F3A] leading-tight">
                             {row.name}
                           </p>
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[#C9A227] shrink-0" />
+                          <CheckCircle2 className="h-3 w-3 text-[#C9A227] shrink-0" />
                         </div>
-                        <div className="flex items-center justify-between text-[8px]">
+                        <div className="flex items-center justify-between text-[7.5px]">
                           <span className="text-[#0B1F3A]/65">{row.note}</span>
                           <span className="rounded bg-[#F7F3E9] px-1.5 py-0.5 font-semibold text-[#0B1F3A]">
                             {row.status}
@@ -312,11 +318,11 @@ export default function HomePage() {
                       </div>
                     ))}
 
-                    <div className="rounded-lg bg-[#F7F3E9] p-2.5 flex items-center justify-between">
-                      <span className="text-[9px] font-semibold text-[#0B1F3A]">
+                    <div className="rounded-lg bg-[#F7F3E9] p-2 flex items-center justify-between">
+                      <span className="text-[8.5px] font-semibold text-[#0B1F3A]">
                         Sample Readiness
                       </span>
-                      <span className="font-heading text-[11px] font-extrabold text-[#0B1F3A]">
+                      <span className="font-heading text-[10.5px] font-extrabold text-[#0B1F3A]">
                         92%
                       </span>
                     </div>
@@ -324,7 +330,7 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => openInquiry("Trade Passport™ Early Access")}
-                      className="w-full rounded-lg bg-[#0B1F3A] py-2 text-[10px] font-bold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer"
+                      className="w-full rounded-lg bg-[#0B1F3A] py-2 text-[9.5px] font-bold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer"
                     >
                       Start Trade Readiness
                     </button>
@@ -336,33 +342,33 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            2. CREAM CAROUSEL SECTION (Udaan Section 2 Structure)
+            2. CREAM CAROUSEL SECTION (Compact 44px top spacing matching Udaan)
            ============================================================ */}
-        <section className="bg-[#F7F3E9] py-16 sm:py-20">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
+        <section className="bg-[#F7F3E9] pt-10 pb-14 sm:pt-11 sm:pb-16">
+          <div className="mx-auto max-w-[984px] px-4 sm:px-6 lg:px-0">
+            <div className="text-center max-w-2xl mx-auto space-y-2.5">
+              <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-[#0B1F3A]">
                 Trusted <span className="text-[#C9A227]">Infrastructure</span> for Businesses Across India &amp; GCC
               </h2>
               <p className="text-sm sm:text-base text-[#0B1F3A]/75">
-                From manufacturers, MSMEs, and farmers to private label owners and global buyers — INTROYAL prepares your business for global trade
+                From manufacturers, MSMEs, and farmers to private label owners and global buyers — INTROYAL is your trade readiness partner
               </p>
               <p className="text-xs font-medium text-[#0B1F3A]/70 pt-1">
-                <span className="font-bold text-[#0B1F3A]">Explore</span> our 6 core pillars →
+                <span className="font-bold text-[#0B1F3A]">Swipe</span> to explore pillars →
               </p>
             </div>
 
-            <div className="relative mt-10 flex items-center gap-3 sm:gap-5">
+            <div className="relative mt-9">
               <button
                 type="button"
                 onClick={() => setCarouselPage(carouselPage === 0 ? 1 : 0)}
                 aria-label="Previous pillars"
-                className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1F3A] text-[#FFFFFF] hover:bg-[#C9A227] hover:text-[#0B1F3A] transition-colors cursor-pointer shrink-0 shadow-md"
+                className="hidden xl:inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1F3A] text-[#FFFFFF] hover:bg-[#C9A227] hover:text-[#0B1F3A] transition-colors cursor-pointer shadow-md absolute top-1/2 -translate-y-1/2 -left-[52px]"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 flex-1">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {activeSlideCards.map((card) => {
                   const Icon = card.icon;
                   return (
@@ -371,8 +377,7 @@ export default function HomePage() {
                       className="rounded-xl border border-[#0B1F3A]/10 bg-[#FFFFFF] p-4 shadow-xs flex flex-col justify-between"
                     >
                       <div>
-                        {/* Visual Banner Frame */}
-                        <div className="relative h-40 rounded-lg bg-[#0B1F3A] flex flex-col items-center justify-center p-5 text-center overflow-hidden border border-[#C9A227]/30">
+                        <div className="relative h-[190px] rounded-lg bg-[#0B1F3A] flex flex-col items-center justify-center p-5 text-center border border-[#C9A227]/30">
                           <span className="text-[10px] font-semibold uppercase tracking-widest text-[#C9A227] mb-3">
                             {card.tag}
                           </span>
@@ -385,7 +390,7 @@ export default function HomePage() {
                           <h3 className="font-heading text-base font-bold text-[#0B1F3A] leading-snug">
                             &ldquo;{card.title}&rdquo;
                           </h3>
-                          <p className="text-xs sm:text-sm text-[#0B1F3A]/75 leading-relaxed">
+                          <p className="text-xs sm:text-[13px] text-[#0B1F3A]/75 leading-relaxed">
                             {card.desc}
                           </p>
                         </div>
@@ -399,14 +404,13 @@ export default function HomePage() {
                 type="button"
                 onClick={() => setCarouselPage(carouselPage === 0 ? 1 : 0)}
                 aria-label="Next pillars"
-                className="hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1F3A] text-[#FFFFFF] hover:bg-[#C9A227] hover:text-[#0B1F3A] transition-colors cursor-pointer shrink-0 shadow-md"
+                className="hidden xl:inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#0B1F3A] text-[#FFFFFF] hover:bg-[#C9A227] hover:text-[#0B1F3A] transition-colors cursor-pointer shadow-md absolute top-1/2 -translate-y-1/2 -right-[52px]"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Pagination Dots + Mobile Prev/Next */}
-            <div className="mt-6 flex items-center justify-center gap-3">
+            <div className="mt-6 flex items-center justify-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setCarouselPage(0)}
@@ -428,12 +432,12 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            3. CREAM 3-STEP ONBOARDING (Udaan Section 3 Structure)
+            3. CREAM 3-STEP ONBOARDING (Exact Udaan 984px 3-card row)
            ============================================================ */}
-        <section id="get-ready" className="bg-[#F7F3E9] pb-18 pt-6 sm:pb-22 border-b border-[#0B1F3A]/10 scroll-mt-20">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-center text-[#0B1F3A] mb-10">
-              Get Trade-Ready in <span className="text-[#C9A227]">3 Simple Steps</span>
+        <section id="get-ready" className="bg-[#F7F3E9] pb-18 pt-4 sm:pb-20 scroll-mt-20">
+          <div className="mx-auto max-w-[984px] px-4 sm:px-6 lg:px-0">
+            <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-center text-[#0B1F3A] mb-10">
+              Get Started in <span className="text-[#C9A227]">3 Simple Steps</span>
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -455,32 +459,29 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div className="mt-10 text-center space-y-3">
+            <div className="mt-10 text-center">
               <button
                 type="button"
-                onClick={() => openInquiry("Trade Readiness Registration")}
-                className="rounded-lg bg-[#0B1F3A] px-12 py-3.5 text-sm font-bold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer"
+                onClick={() => openInquiry("Register with INTROYAL")}
+                className="inline-flex h-[48px] min-w-[164px] items-center justify-center rounded-lg bg-[#0B1F3A] px-10 text-sm font-bold text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors cursor-pointer"
               >
                 Register now
               </button>
-              <p className="text-xs text-[#0B1F3A]/65">
-                A Trade Passport does not guarantee orders or business.
-              </p>
             </div>
           </div>
         </section>
 
         {/* ============================================================
-            4. WHITE 2-CARD GROWTH JOURNEY (Udaan Section 4 Structure)
+            4. WHITE 2-CARD GROWTH JOURNEY (Exact Udaan 984px 2-card row)
            ============================================================ */}
         <section id="verticals" className="bg-[#FFFFFF] py-16 sm:py-20 scroll-mt-20">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-center text-[#0B1F3A] mb-10">
+          <div className="mx-auto max-w-[984px] px-4 sm:px-6 lg:px-0">
+            <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-center text-[#0B1F3A] mb-10">
               INTROYAL powers every step of your business{" "}
               <span className="text-[#C9A227]">growth</span> journey
             </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {GROWTH_CARDS.map((card) => {
                 const Icon = card.icon;
                 return (
@@ -490,13 +491,13 @@ export default function HomePage() {
                     onClick={() => openInquiry(card.topic)}
                     className="group rounded-2xl border border-[#0B1F3A]/10 bg-[#F7F3E9] p-9 sm:p-10 text-center shadow-sm hover:border-[#C9A227] transition-colors cursor-pointer"
                   >
-                    <div className="mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-2xl bg-[#FFFFFF] border border-[#C9A227]/35 shadow-xs">
-                      <Icon className="h-11 w-11 text-[#0B1F3A] group-hover:text-[#C9A227] transition-colors" />
+                    <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl bg-[#FFFFFF] border border-[#C9A227]/35 shadow-xs">
+                      <Icon className="h-10 w-10 text-[#0B1F3A] group-hover:text-[#C9A227] transition-colors" />
                     </div>
                     <h3 className="font-heading text-lg font-bold text-[#0B1F3A]">
                       {card.title}
                     </h3>
-                    <p className="text-sm text-[#0B1F3A]/75 mt-2.5 leading-relaxed max-w-sm mx-auto">
+                    <p className="text-sm text-[#0B1F3A]/75 mt-2 leading-relaxed max-w-sm mx-auto">
                       {card.desc}
                     </p>
                   </button>
@@ -507,12 +508,12 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            5. WHITE 3x2 BENEFITS GRID (Udaan Section 5 Structure)
+            5. WHITE 3x2 BENEFITS GRID (Exact Udaan 984px 6-card grid)
            ============================================================ */}
-        <section className="bg-[#FFFFFF] pb-18 pt-4 sm:pb-22">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-12 space-y-2.5">
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
+        <section className="bg-[#FFFFFF] pb-18 pt-2 sm:pb-20">
+          <div className="mx-auto max-w-[984px] px-4 sm:px-6 lg:px-0">
+            <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
+              <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-[#0B1F3A]">
                 Built for <span className="text-[#C9A227]">growing</span> businesses with
                 INTROYAL’s trade intelligence
               </h2>
@@ -527,15 +528,15 @@ export default function HomePage() {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-xl border border-[#C9A227]/35 bg-[#FFFFFF] p-6 space-y-2.5 hover:border-[#0B1F3A]/40 transition-colors"
+                    className="rounded-xl border border-[#C9A227]/35 bg-[#FFFFFF] p-6 space-y-2 hover:border-[#0B1F3A]/40 transition-colors"
                   >
                     <div className="flex items-center gap-2.5">
                       <Icon className="h-5 w-5 text-[#C9A227] shrink-0" />
-                      <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
+                      <h3 className="font-heading text-[15px] font-bold text-[#0B1F3A]">
                         {item.title}
                       </h3>
                     </div>
-                    <p className="text-sm text-[#0B1F3A]/75 leading-relaxed pl-7">
+                    <p className="text-xs sm:text-sm text-[#0B1F3A]/75 leading-relaxed pl-7">
                       {item.desc}
                     </p>
                   </div>
@@ -546,78 +547,71 @@ export default function HomePage() {
         </section>
 
         {/* ============================================================
-            6. CREAM TRADE PASSPORT™ SHOWCASE (Udaan Section 6 Structure)
+            6. CREAM SECTION (Exact Udaan Screenshot 5: left 434px block + wide white button, NO extra dashboard)
            ============================================================ */}
         <section
           id="trade-passport"
-          className="bg-[#F7F3E9] py-16 sm:py-20 border-t border-[#0B1F3A]/10 scroll-mt-20"
+          className="bg-[#F7F3E9] py-16 sm:py-20 scroll-mt-20"
         >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              <div className="lg:col-span-6 space-y-7">
-                <h2 className="font-heading text-2xl sm:text-3xl font-bold text-[#0B1F3A]">
-                  Prepare Anywhere, Anytime with{" "}
-                  <span className="text-[#C9A227]">INTROYAL</span>
-                </h2>
+          <div className="mx-auto max-w-[984px] px-4 sm:px-6 lg:px-0">
+            <div className="max-w-[434px] space-y-7">
+              <h2 className="font-heading text-2xl sm:text-[28px] font-bold text-[#0B1F3A] leading-snug">
+                Trade Anywhere, Anytime with{" "}
+                <span className="text-[#C9A227]">INTROYAL</span>
+              </h2>
 
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-[#C9A227] shrink-0">
-                      <Sparkles className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
-                        Trade Passport™ (In Development)
-                      </h3>
-                      <p className="text-sm text-[#0B1F3A]/75 mt-1 leading-relaxed">
-                        A digital business identity showing verification status, a Trade Readiness Score out of 100, and practical gap-closure guidance.
-                      </p>
-                    </div>
+              <div className="space-y-6">
+                <div className="flex items-start gap-3.5">
+                  <div className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1F3A] text-[#C9A227] shrink-0 mt-0.5">
+                    <Sparkles className="h-4 w-4" />
                   </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-[#C9A227] shrink-0">
-                      <Globe2 className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
-                        Kerala → India → GCC → Global
-                      </h3>
-                      <p className="text-sm text-[#0B1F3A]/75 mt-1 leading-relaxed">
-                        Connecting manufacturers, suppliers, MSMEs, farmers, startups, private labels, exporters, importers, and global buyers.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4">
-                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-[#0B1F3A] text-[#C9A227] shrink-0">
-                      <ShieldCheck className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-heading text-base font-bold text-[#0B1F3A]">
-                        Transparent Terms &amp; Honest Voice
-                      </h3>
-                      <p className="text-sm text-[#0B1F3A]/75 mt-1 leading-relaxed">
-                        We help you prepare for global trade with factual intelligence—never guaranteeing orders or commercial outcomes.
-                      </p>
-                    </div>
+                  <div>
+                    <h3 className="font-heading text-sm sm:text-base font-bold text-[#0B1F3A]">
+                      Trade Passport™ (In Development)
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#0B1F3A]/75 mt-1 leading-relaxed">
+                      Digital business identity showing verification status, a 0–100 readiness score, and gap guidance.
+                    </p>
                   </div>
                 </div>
 
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() => openInquiry("Trade Passport™ Early Access")}
-                    className="inline-flex items-center gap-2 rounded-lg border border-[#0B1F3A]/15 bg-[#FFFFFF] px-10 py-3.5 text-sm font-bold text-[#0B1F3A] shadow-xs hover:bg-[#0B1F3A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
-                  >
-                    Get Trade Ready
-                    <ArrowRight className="h-4 w-4 text-[#C9A227]" />
-                  </button>
+                <div className="flex items-start gap-3.5">
+                  <div className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1F3A] text-[#C9A227] shrink-0 mt-0.5">
+                    <Globe2 className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-sm sm:text-base font-bold text-[#0B1F3A]">
+                      Kerala → India → GCC → Global
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#0B1F3A]/75 mt-1 leading-relaxed">
+                      Connecting manufacturers, suppliers, MSMEs, farmers, startups, private labels, exporters &amp; buyers.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3.5">
+                  <div className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#0B1F3A] text-[#C9A227] shrink-0 mt-0.5">
+                    <ShieldCheck className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-sm sm:text-base font-bold text-[#0B1F3A]">
+                      Transparent Terms &amp; Honest Voice
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#0B1F3A]/75 mt-1 leading-relaxed">
+                      We help you prepare for global trade with factual data—never guaranteeing orders or business.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="lg:col-span-6">
-                <TradePassportWidget onOpenInquiry={openInquiry} />
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={() => openInquiry("Register with INTROYAL")}
+                  className="inline-flex h-[48px] w-full sm:w-[434px] items-center justify-center rounded-lg border border-[#C9A227]/35 bg-[#FFFFFF] px-4 text-sm font-bold text-[#0B1F3A] shadow-sm hover:bg-[#0B1F3A] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                >
+                  Get Trade Ready
+                </button>
               </div>
             </div>
           </div>

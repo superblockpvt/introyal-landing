@@ -34,7 +34,7 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
         {/* Desktop Navigation (Udaan structure: outlined action button + clean right links) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 lg:gap-9 font-sans"
+          className="hidden lg:flex items-center gap-7 xl:gap-9 font-sans"
         >
           {onOpenInquiry ? (
             <button
@@ -74,7 +74,7 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
         <button
           type="button"
           onClick={() => setMobileMenuOpen((v) => !v)}
-          className="inline-flex md:hidden items-center justify-center rounded-md border border-[#0B1F3A]/20 p-2 text-[#0B1F3A] hover:bg-[#F7F3E9] transition-colors duration-200 cursor-pointer"
+          className="inline-flex lg:hidden items-center justify-center rounded-md border border-[#0B1F3A]/20 p-2 text-[#0B1F3A] hover:bg-[#F7F3E9] transition-colors duration-200 cursor-pointer"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
         >
@@ -83,7 +83,7 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#0B1F3A]/10 bg-[#FFFFFF] px-4 py-4 space-y-1.5 font-sans">
+        <div className="lg:hidden border-t border-[#0B1F3A]/10 bg-[#FFFFFF] px-4 py-4 space-y-1.5 font-sans">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
