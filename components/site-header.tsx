@@ -15,34 +15,44 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { href: "/", label: "Home" },
-    { href: "/#business-categories", label: "Categories" },
-    { href: "/#trade-journeys", label: "Journeys" },
+    { href: "/login", label: "Login" },
+    { href: "/about", label: "About us" },
     { href: "/#trade-passport", label: "Trade Passport" },
-    { href: "/about", label: "About Us" },
-    { href: "/terms", label: "Terms" },
+    { href: "/#contact-us", label: "Contact us" },
   ];
 
   const ctaClassName =
-    "inline-flex items-center justify-center rounded-lg border border-[#0B1F3A] px-4 py-2 font-sans text-sm font-medium text-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-[#FFFFFF] transition-colors duration-200 cursor-pointer shrink-0";
+    "inline-flex items-center justify-center rounded-md border border-[#0B1F3A]/20 bg-[#FFFFFF] px-5 py-2.5 font-sans text-xs font-semibold uppercase tracking-wider text-[#0B1F3A] hover:border-[#0B1F3A] hover:bg-[#0B1F3A] hover:text-[#FFFFFF] transition-colors duration-200 cursor-pointer shrink-0";
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#0B1F3A]/10 bg-[#FFFFFF]">
-      <div className="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="INTROYAL Home" className="inline-flex items-center shrink-0">
           <IntroyalLogo variant="on-light" compact />
         </Link>
 
+        {/* Desktop Navigation (Udaan structure: outlined action button + clean right links) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-6 xl:gap-8 font-sans"
+          className="hidden md:flex items-center gap-7 lg:gap-9 font-sans"
         >
-          <ul className="flex items-center gap-5 xl:gap-7">
+          {onOpenInquiry ? (
+            <button
+              type="button"
+              onClick={() => onOpenInquiry("Trade Readiness Registration")}
+              className={ctaClassName}
+            >
+              Get Trade Ready
+            </button>
+          ) : (
+            <Link href="/#get-ready" className={ctaClassName}>
+              Get Trade Ready
+            </Link>
+          )}
+
+          <ul className="flex items-center gap-7 lg:gap-9">
             {navItems.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : !item.href.includes("#") && pathname === item.href;
+              const isActive = !item.href.includes("#") && pathname === item.href;
               return (
                 <li key={item.href} className="flex items-center">
                   <Link
@@ -59,39 +69,12 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
               );
             })}
           </ul>
-
-          <div className="flex items-center gap-5 xl:gap-6 shrink-0">
-            <Link
-              href="/login"
-              className={`relative inline-flex items-center py-1.5 font-sans text-[14px] font-medium leading-none text-[#0B1F3A] transition-colors duration-200 hover:text-[#C9A227] whitespace-nowrap ${
-                pathname === "/login"
-                  ? "after:content-[''] after:absolute after:left-0 after:right-0 after:-bottom-0.5 after:h-[2px] after:bg-[#C9A227] after:rounded-full"
-                  : ""
-              }`}
-            >
-              Login
-            </Link>
-
-            {onOpenInquiry ? (
-              <button
-                type="button"
-                onClick={() => onOpenInquiry("Trade Readiness Assessment")}
-                className={ctaClassName}
-              >
-                Get Trade Ready
-              </button>
-            ) : (
-              <Link href="/#get-ready" className={ctaClassName}>
-                Get Trade Ready
-              </Link>
-            )}
-          </div>
         </nav>
 
         <button
           type="button"
           onClick={() => setMobileMenuOpen((v) => !v)}
-          className="inline-flex lg:hidden items-center justify-center rounded-lg border border-[#0B1F3A]/20 p-2 text-[#0B1F3A] hover:bg-[#F7F3E9] transition-colors duration-200 cursor-pointer"
+          className="inline-flex md:hidden items-center justify-center rounded-md border border-[#0B1F3A]/20 p-2 text-[#0B1F3A] hover:bg-[#F7F3E9] transition-colors duration-200 cursor-pointer"
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
         >
@@ -100,12 +83,18 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#0B1F3A]/10 bg-[#FFFFFF] px-4 py-4 space-y-1.5 font-sans">
-          {[...navItems, { href: "/login", label: "Login" }].map((item) => {
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : !item.href.includes("#") && pathname === item.href;
+        <div className="md:hidden border-t border-[#0B1F3A]/10 bg-[#FFFFFF] px-4 py-4 space-y-1.5 font-sans">
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            className={`block rounded-lg px-3 py-2.5 text-[14px] font-medium text-[#0B1F3A] transition-colors duration-200 hover:bg-[#F7F3E9] hover:text-[#C9A227] ${
+              pathname === "/" ? "border-l-2 border-l-[#C9A227] bg-[#F7F3E9]/60" : ""
+            }`}
+          >
+            Home
+          </Link>
+          {navItems.map((item) => {
+            const isActive = !item.href.includes("#") && pathname === item.href;
             return (
               <Link
                 key={item.href}
@@ -125,7 +114,7 @@ export function SiteHeader({ onOpenInquiry }: SiteHeaderProps) {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  onOpenInquiry("Trade Readiness Assessment");
+                  onOpenInquiry("Trade Readiness Registration");
                 }}
                 className="w-full rounded-lg bg-[#0B1F3A] px-4 py-2.5 text-[14px] font-medium text-[#FFFFFF] hover:bg-[#0B1F3A]/90 transition-colors duration-200 cursor-pointer"
               >

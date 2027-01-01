@@ -1,17 +1,28 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, Globe, Mail, MapPin, Phone } from "lucide-react";
 import { IntroyalLogo } from "@/components/introyal-logo";
 import { INTROYAL_CONTACT } from "@/lib/introyal-data";
 
-export function SiteFooter() {
+interface SiteFooterProps {
+  onOpenInquiry?: (presetTopic?: string) => void;
+}
+
+export function SiteFooter({ onOpenInquiry }: SiteFooterProps) {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-[#0B1F3A] text-[#FFFFFF] border-t border-[#C9A227]/30">
+    <footer id="contact-us" className="relative bg-[#0B1F3A] text-[#FFFFFF] border-t border-[#C9A227]/30">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-4">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 items-start">
+          {/* Col 1: Brand Emblem & Tagline */}
+          <div className="lg:col-span-4 space-y-4">
             <IntroyalLogo variant="on-navy" showSubtext />
-            <p className="text-sm leading-relaxed text-[#FFFFFF]/80">
+            <p className="text-sm leading-relaxed text-[#FFFFFF]/80 max-w-xs">
               {INTROYAL_CONTACT.oneLiner}
             </p>
             <p className="text-xs font-medium text-[#C9A227]">
@@ -19,67 +30,60 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div>
+          {/* Col 2: Company Links */}
+          <div className="lg:col-span-2">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#C9A227] mb-4">
-              Infrastructure
+              Company
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#FFFFFF]/80">
+            <ul className="space-y-2.5 text-sm text-[#FFFFFF]/85">
               <li>
-                <Link href="/#business-categories" className="hover:text-[#FFFFFF] transition-colors">
-                  Business Categories
+                <Link href="/about" className="hover:text-[#C9A227] transition-colors">
+                  About Us
                 </Link>
               </li>
               <li>
-                <Link href="/#trade-journeys" className="hover:text-[#FFFFFF] transition-colors">
-                  Buyer &amp; Seller Journeys
+                <Link href="/#contact-us" className="hover:text-[#C9A227] transition-colors">
+                  Contact Us
                 </Link>
               </li>
               <li>
-                <Link href="/#trade-passport" className="hover:text-[#FFFFFF] transition-colors">
-                  Trade Passport™
-                </Link>
-              </li>
-              <li>
-                <Link href="/#what-we-do" className="hover:text-[#FFFFFF] transition-colors">
-                  Capabilities &amp; Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/about#brand-family" className="hover:text-[#FFFFFF] transition-colors">
-                  Brand Family
+                <Link href="/login" className="hover:text-[#C9A227] transition-colors">
+                  Business Login
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
+          {/* Col 3: Platform & Legal */}
+          <div className="lg:col-span-3">
             <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#C9A227] mb-4">
-              Company
+              Infrastructure
             </h3>
-            <ul className="space-y-2.5 text-sm text-[#FFFFFF]/80">
+            <ul className="space-y-2.5 text-sm text-[#FFFFFF]/85">
               <li>
-                <Link href="/" className="hover:text-[#FFFFFF] transition-colors">
-                  Home
+                <Link href="/#trade-passport" className="hover:text-[#C9A227] transition-colors">
+                  Trade Passport™
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-[#FFFFFF] transition-colors">
-                  About Us
+                <Link href="/#verticals" className="hover:text-[#C9A227] transition-colors">
+                  Growth Verticals
                 </Link>
               </li>
               <li>
-                <Link href="/terms" className="hover:text-[#FFFFFF] transition-colors">
+                <Link href="/terms" className="hover:text-[#C9A227] transition-colors">
                   Terms &amp; Conditions
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#C9A227] mb-4">
+          {/* Col 4: Contact & Action CTA */}
+          <div className="lg:col-span-3 space-y-4">
+            <h3 className="font-heading text-xs font-semibold uppercase tracking-widest text-[#C9A227]">
               Contact
             </h3>
-            <ul className="space-y-3 text-sm text-[#FFFFFF]/80">
+            <ul className="space-y-2.5 text-sm text-[#FFFFFF]/85">
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-[#C9A227] shrink-0 mt-0.5" />
                 <span>{INTROYAL_CONTACT.address}</span>
@@ -88,7 +92,7 @@ export function SiteFooter() {
                 <Phone className="h-4 w-4 text-[#C9A227] shrink-0" />
                 <a
                   href={`tel:${INTROYAL_CONTACT.phone.replace(/\s+/g, "")}`}
-                  className="hover:text-[#FFFFFF] transition-colors"
+                  className="hover:text-[#C9A227] transition-colors"
                 >
                   {INTROYAL_CONTACT.phone}
                 </a>
@@ -97,12 +101,35 @@ export function SiteFooter() {
                 <Mail className="h-4 w-4 text-[#C9A227] shrink-0" />
                 <a
                   href={`mailto:${INTROYAL_CONTACT.email}`}
-                  className="hover:text-[#FFFFFF] transition-colors"
+                  className="hover:text-[#C9A227] transition-colors"
                 >
                   {INTROYAL_CONTACT.email}
                 </a>
               </li>
+              <li className="flex items-center gap-2.5">
+                <Globe className="h-4 w-4 text-[#C9A227] shrink-0" />
+                <span>
+                  {INTROYAL_CONTACT.website} · {INTROYAL_CONTACT.handle}
+                </span>
+              </li>
             </ul>
+
+            {onOpenInquiry ? (
+              <button
+                type="button"
+                onClick={() => onOpenInquiry("Trade Readiness Registration")}
+                className="inline-flex items-center justify-center rounded-md bg-[#C9A227] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
+              >
+                Register Now
+              </button>
+            ) : (
+              <Link
+                href="/#get-ready"
+                className="inline-flex items-center justify-center rounded-md bg-[#C9A227] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0B1F3A] hover:bg-[#FFFFFF] transition-colors"
+              >
+                Register Now
+              </Link>
+            )}
           </div>
         </div>
 
@@ -115,6 +142,16 @@ export function SiteFooter() {
           </p>
         </div>
       </div>
+
+      {/* Floating Scroll-to-Top Button (matches Udaan layout) */}
+      <button
+        type="button"
+        onClick={scrollToTop}
+        aria-label="Scroll to top"
+        className="fixed bottom-5 right-5 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#0B1F3A]/15 bg-[#FFFFFF] text-[#0B1F3A] shadow-lg hover:bg-[#F7F3E9] transition-colors cursor-pointer"
+      >
+        <ArrowUp className="h-4 w-4" />
+      </button>
     </footer>
   );
 }
